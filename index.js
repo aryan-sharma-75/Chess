@@ -17,15 +17,213 @@ for(let i = 1; i <= 8 ; i++){
     }
 }
 
-let whiteKing = {
-    color : "white",
-    type : "king",
-    image : "images/pieces/white/king.png"
+let pieces = [
+    // king
+    {
+        color : "white",
+        type : "king",
+        image : "images/pieces/white/king.png",
+        position: 60        
+    },
+    {
+        color : "black",
+        type : "king",
+        image : "images/pieces/black/king.png",
+        position: 4        
+    },
+    // queen
+    {
+        color: "white",
+        type: "queen",
+        image: "images/pieces/white/queen.png",
+        position: 59
+    },
+    {
+        color: "black",
+        type: "queen",
+        image: "images/pieces/black/queen.png",
+        position: 3
+    },
+    // rook
+    {
+        color: "white",
+        type: "rook",
+        image: "images/pieces/white/rook.png",
+        position: 63
+    },
+    {
+        color: "white",
+        type: "rook",
+        image: "images/pieces/white/rook.png",
+        position: 56
+    },
+    {
+        color: "black",
+        type: "rook",
+        image: "images/pieces/black/rook.png",
+        position: 7
+    },
+    {
+        color: "black",
+        type: "rook",
+        image: "images/pieces/black/rook.png",
+        position: 0
+    },
+    // knight
+    {
+        color: "white",
+        type: "knight",
+        image: "images/pieces/white/knight.png",
+        position: 62
+    },
+    {
+        color: "white",
+        type: "knight",
+        image: "images/pieces/white/knight.png",
+        position: 57
+    },
+    {
+        color: "black",
+        type: "knight",
+        image: "images/pieces/black/knight.png",
+        position: 6
+    },
+    {
+        color: "black",
+        type: "knight",
+        image: "images/pieces/black/knight.png",
+        position: 1
+    },
+    //bishop
+    {
+        color: "white",
+        type: "bishop",
+        image: "images/pieces/white/bishop.png",
+        position: 61
+    },
+    {
+        color: "white",
+        type: "bishop",
+        image: "images/pieces/white/bishop.png",
+        position: 58
+    },
+    {
+        color: "black",
+        type: "bishop",
+        image: "images/pieces/black/bishop.png",
+        position: 5
+    },
+    {
+        color: "black",
+        type: "bishop",
+        image: "images/pieces/black/bishop.png",
+        position: 2
+    },
+    // white pawn 
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 55
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 54
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 53
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 52
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 51
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 50
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 49
+    },
+    {
+        color: "white",
+        type: "pawn",
+        image: "images/pieces/white/pawn.png",
+        position: 48
+    },
+    // black pawn 
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 8
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 9
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 10
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 11
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 12
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 13
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 14
+    },
+    {
+        color: "black",
+        type: "pawn",
+        image: "images/pieces/black/pawn.png",
+        position: 15
+    },
+];
+
+for(let piece of pieces){
+    let pieceImage = document.createElement("img");
+    pieceImage.src = piece.image;
+    pieceImage.style.height = "60px";
+    pieceImage.style.width = "60px";
+
+    div.children[piece.position].appendChild(pieceImage);
 }
-
-let pieceImage = document.createElement("img");
-pieceImage.src = whiteKing.image;
-pieceImage.style.height = "60px";
-pieceImage.style.width = "60px";
-
-div.children[60].appendChild(pieceImage);
