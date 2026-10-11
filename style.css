@@ -16,3 +16,7 @@ h2{
     display: flex;
     flex-wrap: wrap;
 }
+
+#chessboard div{
+    box-sizing: border-box; /* This makes the border count inside the square's existing dimensions instead of increasing its size.*/
+} 

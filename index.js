@@ -219,11 +219,26 @@ let pieces = [
     },
 ];
 
+let selectedPiece = null;
+
 for(let piece of pieces){
     let pieceImage = document.createElement("img");
     pieceImage.src = piece.image;
     pieceImage.style.height = "60px";
     pieceImage.style.width = "60px";
+
+    pieceImage.addEventListener("click", () => {
+        if(selectedPiece !== null){
+            selectedPiece.style.backgroundColor = selectedPiece.dataset.originalColor;
+        }
+
+        let currentSquare = div.children[piece.position];
+
+        currentSquare.dataset.originalColor = currentSquare.style.backgroundColor;
+        currentSquare.style.backgroundColor = "#f6f669";
+
+        selectedPiece = currentSquare;    
+    });
 
     div.children[piece.position].appendChild(pieceImage);
 }
