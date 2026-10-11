@@ -220,6 +220,7 @@ let pieces = [
 ];
 
 let selectedPiece = null;
+let selectedSquare = null;
 
 for(let piece of pieces){
     let pieceImage = document.createElement("img");
@@ -228,17 +229,30 @@ for(let piece of pieces){
     pieceImage.style.width = "60px";
 
     pieceImage.addEventListener("click", () => {
-        if(selectedPiece !== null){
-            selectedPiece.style.backgroundColor = selectedPiece.dataset.originalColor;
+        if(selectedSquare !== null){
+            selectedSquare.style.backgroundColor = selectedSquare.dataset.originalColor;
         }
 
-        let currentSquare = div.children[piece.position];
+        let currentSquare = pieceImage.parentElement;
 
         currentSquare.dataset.originalColor = currentSquare.style.backgroundColor;
         currentSquare.style.backgroundColor = "#f6f669";
 
-        selectedPiece = currentSquare;    
+        selectedPiece = pieceImage;
+        selectedSquare = currentSquare;    
     });
 
     div.children[piece.position].appendChild(pieceImage);
+}
+
+for (let square of div.children) {
+    square.addEventListener("click", () => {
+        if(selectedPiece !== null && square.children.length === 0){
+            square.appendChild(selectedPiece);
+            selectedSquare.style.backgroundColor = selectedSquare.dataset.originalColor;
+
+            selectedPiece = null;
+            selectedSquare = null;
+        }
+    });
 }
