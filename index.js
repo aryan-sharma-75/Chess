@@ -221,6 +221,55 @@ let pieces = [
     },
 ];
 
+function isValidPawnMove(start, end, color) {
+
+    // White pawn moves upward (index decreases)
+    if (color === "white") {
+
+        // Move one square forward
+        if (end === start - 8) {
+            return div.children[end].querySelector("img") === null;
+        }
+
+        // Move two squares forward from the starting position
+        if (start >= 48 && start <= 55 && end === start - 16) {
+
+            let middlePosition = start - 8;
+
+            if (
+                div.children[middlePosition].querySelector("img") === null &&
+                div.children[end].querySelector("img") === null
+            ) {
+                return true;
+            }
+        }
+    }
+
+    // Black pawn moves downward (index increases)
+    else {
+
+        // Move one square forward
+        if (end === start + 8) {
+            return div.children[end].querySelector("img") === null;
+        }
+
+        // Move two squares forward from the starting position
+        if (start >= 8 && start <= 15 && end === start + 16) {
+
+            let middlePosition = start + 8;
+
+            if (
+                div.children[middlePosition].querySelector("img") === null &&
+                div.children[end].querySelector("img") === null
+            ) {
+                return true;
+            }
+        }
+    }
+
+    return false;
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -238,23 +287,35 @@ for(let piece of pieces){
     event.stopPropagation();
 
     // Capture the opponent's piece if another piece is already selected
+    pieceImage.addEventListener("click", (event) => {
+
+    // Let the square's click handler validate a capture
     if (
         selectedPiece !== null &&
         pieceImage.dataset.color !== selectedPiece.dataset.color
     ) {
-        let targetSquare = pieceImage.parentElement;
-
-        pieceImage.remove();
-        targetSquare.appendChild(selectedPiece);
-
-        selectedSquare.style.backgroundColor =
-            selectedSquare.dataset.originalColor;
-
-        selectedPiece = null;
-        selectedSquare = null;
-
         return;
     }
+
+    event.stopPropagation();
+
+    // Remove the highlight from the previously selected square
+    if (selectedSquare !== null) {
+        selectedSquare.style.backgroundColor =
+            selectedSquare.dataset.originalColor;
+    }
+
+    // Select the clicked piece
+    let currentSquare = pieceImage.parentElement;
+
+    currentSquare.dataset.originalColor =
+        currentSquare.style.backgroundColor;
+
+    currentSquare.style.backgroundColor = "#f6f669";
+
+    selectedPiece = pieceImage;
+    selectedSquare = currentSquare;
+});
 
     if (selectedSquare !== null) {
         selectedSquare.style.backgroundColor =
@@ -273,22 +334,43 @@ for(let piece of pieces){
     div.children[piece.position].appendChild(pieceImage);
 }
 
-
 for (let square of div.children) {
     square.addEventListener("click", () => {
-
         let targetImage = square.querySelector("img");
-        
-        if( selectedPiece !== null && (targetImage === null || targetImage.dataset.color !== selectedPiece.dataset.color) )
-            {                
-                if(targetImage !== null){
-                    targetImage.remove();
-                }
-            square.appendChild(selectedPiece);
-            selectedSquare.style.backgroundColor = selectedSquare.dataset.originalColor;
 
-            selectedPiece = null;
-            selectedSquare = null;
+        if (selectedPiece === null) {
+            return;
         }
+
+        // Allow movement only to an empty square or an opponent's square
+        if (
+            targetImage !== null &&
+            targetImage.dataset.color === selectedPiece.dataset.color
+        ) {
+            return;
+        }
+
+        let start = Array.from(div.children).indexOf(selectedSquare);
+        let end = Array.from(div.children).indexOf(square);
+
+        // Validate pawn movement
+        if (selectedPiece.dataset.type === "pawn") {
+            if (!isValidPawnMove(start, end, selectedPiece.dataset.color)) {
+                return;
+            }
+        }
+
+        // Capture an opponent's piece if present
+        if (targetImage !== null) {
+            targetImage.remove();
+        }
+
+        square.appendChild(selectedPiece);
+
+        selectedSquare.style.backgroundColor =
+            selectedSquare.dataset.originalColor;
+
+        selectedPiece = null;
+        selectedSquare = null;
     });
 }
