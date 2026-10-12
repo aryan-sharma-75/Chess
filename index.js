@@ -2,6 +2,7 @@ console.log("Chess game project started ");
 let div = document.getElementById("chessboard");
 let square = div;
 
+// Rendering chess board
 for(let i = 1; i <= 8 ; i++){
     for(let j = 1; j <= 8; j++){
         square = document.createElement("div");
@@ -9,7 +10,7 @@ for(let i = 1; i <= 8 ; i++){
         square.style.width = "60px";
         square.style.height = "60px";
         
-        if((i+j) % 2 == 0){
+        if((i+j) % 2 === 0){
             square.style.backgroundColor = "#eeeed2";
         }else{
             square.style.backgroundColor = "#769656";
@@ -17,6 +18,7 @@ for(let i = 1; i <= 8 ; i++){
     }
 }
 
+// pieces information
 let pieces = [
     // king
     {
@@ -219,6 +221,7 @@ let pieces = [
     },
 ];
 
+// rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
 
@@ -228,26 +231,59 @@ for(let piece of pieces){
     pieceImage.style.height = "60px";
     pieceImage.style.width = "60px";
 
-    pieceImage.addEventListener("click", () => {
-        if(selectedSquare !== null){
-            selectedSquare.style.backgroundColor = selectedSquare.dataset.originalColor;
-        }
+    pieceImage.dataset.color = piece.color;
+    pieceImage.dataset.type = piece.type;
 
-        let currentSquare = pieceImage.parentElement;
+    pieceImage.addEventListener("click", (event) => {
+    event.stopPropagation();
 
-        currentSquare.dataset.originalColor = currentSquare.style.backgroundColor;
-        currentSquare.style.backgroundColor = "#f6f669";
+    // Capture the opponent's piece if another piece is already selected
+    if (
+        selectedPiece !== null &&
+        pieceImage.dataset.color !== selectedPiece.dataset.color
+    ) {
+        let targetSquare = pieceImage.parentElement;
 
-        selectedPiece = pieceImage;
-        selectedSquare = currentSquare;    
-    });
+        pieceImage.remove();
+        targetSquare.appendChild(selectedPiece);
+
+        selectedSquare.style.backgroundColor =
+            selectedSquare.dataset.originalColor;
+
+        selectedPiece = null;
+        selectedSquare = null;
+
+        return;
+    }
+
+    if (selectedSquare !== null) {
+        selectedSquare.style.backgroundColor =
+            selectedSquare.dataset.originalColor;
+    }
+
+    let currentSquare = pieceImage.parentElement;
+
+    currentSquare.dataset.originalColor = currentSquare.style.backgroundColor;
+    currentSquare.style.backgroundColor = "#f6f669";
+
+    selectedPiece = pieceImage;
+    selectedSquare = currentSquare;
+});
 
     div.children[piece.position].appendChild(pieceImage);
 }
 
+
 for (let square of div.children) {
     square.addEventListener("click", () => {
-        if(selectedPiece !== null && square.children.length === 0){
+
+        let targetImage = square.querySelector("img");
+        
+        if( selectedPiece !== null && (targetImage === null || targetImage.dataset.color !== selectedPiece.dataset.color) )
+            {                
+                if(targetImage !== null){
+                    targetImage.remove();
+                }
             square.appendChild(selectedPiece);
             selectedSquare.style.backgroundColor = selectedSquare.dataset.originalColor;
 
