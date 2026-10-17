@@ -287,6 +287,31 @@ function isValidPawnMove(start, end, color) {
     return false;
 }
 
+function isValidKnightMove(start , end , color){
+
+    let startRow = Math.floor(start / 8);
+    let startCol = start % 8;
+
+    let targetRow = Math.floor(end / 8);
+    let targetCol = end % 8;
+
+    let rowDifference = targetRow - startRow;
+    let colDifference = targetCol - startCol;
+
+
+        if ((rowDifference === 2 || rowDifference === -2) && (colDifference === 1 || colDifference === -1)) {
+        return true;
+        }
+
+        else if ((rowDifference === 1 || rowDifference === -1) && (colDifference === 2 || colDifference === -2)) {
+        return true;
+        } 
+        
+        else{
+            return false;
+        }
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -353,6 +378,13 @@ for (let square of div.children) {
         // Validate pawn movement
         if (selectedPiece.dataset.type === "pawn") {
             if (!isValidPawnMove(start, end, selectedPiece.dataset.color)) {
+                return;
+            }
+        }
+
+        // Validate knight movement
+        else if(selectedPiece.dataset.type === "knight"){
+            if (!isValidKnightMove(start, end ,selectedPiece.dataset.color)){
                 return;
             }
         }
