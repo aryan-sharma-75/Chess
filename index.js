@@ -312,6 +312,46 @@ function isValidKnightMove(start , end , color){
         }
 }
 
+function isValidBishopMove(start , end){
+
+    if (start === end) {
+    return false;
+    }
+
+    let startRow = Math.floor(start / 8);
+    let startCol = start % 8;
+
+    let targetRow = Math.floor(end / 8);
+    let targetCol = end % 8;
+
+    let rowDifference = targetRow - startRow;
+    let colDifference = targetCol - startCol;
+    
+    if(Math.abs(rowDifference) !== Math.abs(colDifference)){   // abs checks the absolute values ignoring the signs
+        return false;
+    }
+
+    let rowStep = rowDifference > 0 ? 1 : -1;
+    let colStep = colDifference > 0 ? 1 : -1;
+
+    let currentRow = startRow + rowStep;
+    let currentCol = startCol + colStep;
+    
+    
+    while(currentRow !== targetRow){
+        let position = currentRow * 8 + currentCol; 
+
+        if(div.children[position].querySelector("img")){
+            return false;
+        }
+
+        currentRow += rowStep;
+        currentCol += colStep;
+    }
+
+    return true;
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -385,6 +425,13 @@ for (let square of div.children) {
         // Validate knight movement
         else if(selectedPiece.dataset.type === "knight"){
             if (!isValidKnightMove(start, end ,selectedPiece.dataset.color)){
+                return;
+            }
+        }
+
+        // Validate bishop movement
+        else if(selectedPiece.dataset.type === "bishop"){
+            if (!isValidBishopMove(start , end)){
                 return;
             }
         }
