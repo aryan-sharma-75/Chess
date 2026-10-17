@@ -352,6 +352,53 @@ function isValidBishopMove(start , end){
     return true;
 }
 
+function isValidRookMove(start , end){
+
+    if (start === end) {
+    return false;
+    }
+
+    let startRow = Math.floor(start / 8);
+    let startCol = start % 8;
+
+    let targetRow = Math.floor(end / 8);
+    let targetCol = end % 8;
+
+    let rowDifference = targetRow - startRow;
+    let colDifference = targetCol - startCol;
+
+    if(rowDifference !== 0 && colDifference !== 0){
+        return false;
+    }
+
+    let rowStep = 0;
+    let colStep = 0;
+  
+    if (rowDifference === 0) {
+        // Horizontal movement
+        colStep = colDifference > 0 ? 1 : -1;
+    } else {
+        // Vertical movement
+        rowStep = rowDifference > 0 ? 1 : -1;
+    }
+    
+    let currentRow = startRow + rowStep;
+    let currentCol = startCol + colStep;
+
+    while (currentRow !== targetRow || currentCol !== targetCol) {
+        let position = currentRow * 8 + currentCol;
+
+        if(div.children[position].querySelector("img")){
+            return false;
+        }
+
+        currentCol += colStep;
+        currentRow += rowStep;
+    }
+    return true;
+    
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -432,6 +479,13 @@ for (let square of div.children) {
         // Validate bishop movement
         else if(selectedPiece.dataset.type === "bishop"){
             if (!isValidBishopMove(start , end)){
+                return;
+            }
+        }
+
+        // Validate rook movement
+        else if(selectedPiece.dataset.type === "rook"){
+            if (!isValidRookMove(start , end)){
                 return;
             }
         }
