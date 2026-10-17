@@ -223,12 +223,22 @@ let pieces = [
 
 function isValidPawnMove(start, end, color) {
 
+    let startColumn = start % 8;
+    let targetImage = div.children[end].querySelector("img");
+
     // White pawn moves upward (index decreases)
     if (color === "white") {
 
         // Move one square forward
         if (end === start - 8) {
             return div.children[end].querySelector("img") === null;
+        }
+
+        if(startColumn > 0 && end === start - 9 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+            return true;
+        }
+        if(startColumn < 7 && end === start - 7 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+            return true;
         }
 
         // Move two squares forward from the starting position
@@ -251,6 +261,13 @@ function isValidPawnMove(start, end, color) {
         // Move one square forward
         if (end === start + 8) {
             return div.children[end].querySelector("img") === null;
+        }
+        
+        if(startColumn > 0 && end === start + 7 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+            return true;
+        }
+        if(startColumn < 7 && end === start + 9 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+            return true;
         }
 
         // Move two squares forward from the starting position
@@ -284,10 +301,6 @@ for(let piece of pieces){
     pieceImage.dataset.type = piece.type;
 
     pieceImage.addEventListener("click", (event) => {
-    event.stopPropagation();
-
-    // Capture the opponent's piece if another piece is already selected
-    pieceImage.addEventListener("click", (event) => {
 
     // Let the square's click handler validate a capture
     if (
@@ -299,32 +312,16 @@ for(let piece of pieces){
 
     event.stopPropagation();
 
-    // Remove the highlight from the previously selected square
     if (selectedSquare !== null) {
         selectedSquare.style.backgroundColor =
             selectedSquare.dataset.originalColor;
     }
 
-    // Select the clicked piece
     let currentSquare = pieceImage.parentElement;
 
     currentSquare.dataset.originalColor =
         currentSquare.style.backgroundColor;
 
-    currentSquare.style.backgroundColor = "#f6f669";
-
-    selectedPiece = pieceImage;
-    selectedSquare = currentSquare;
-});
-
-    if (selectedSquare !== null) {
-        selectedSquare.style.backgroundColor =
-            selectedSquare.dataset.originalColor;
-    }
-
-    let currentSquare = pieceImage.parentElement;
-
-    currentSquare.dataset.originalColor = currentSquare.style.backgroundColor;
     currentSquare.style.backgroundColor = "#f6f669";
 
     selectedPiece = pieceImage;
