@@ -403,6 +403,26 @@ function isValidQueenMove(start , end){
     return isValidRookMove(start , end) || isValidBishopMove(start , end);
 }
 
+function isValidKingMove(start , end){
+    if (start === end) {
+        return false;
+    }
+
+    let startRow = Math.floor(start / 8);
+    let startCol = start % 8;
+
+    let targetRow = Math.floor(end / 8);
+    let targetCol = end % 8;
+
+    let rowDifference = targetRow - startRow;
+    let colDifference = targetCol - startCol;
+
+    if(Math.abs(rowDifference) > 1 || Math.abs(colDifference) > 1){
+        return false;
+    }
+    return true;
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -497,6 +517,13 @@ for (let square of div.children) {
         // Validate queen movement
         else if(selectedPiece.dataset.type === "queen"){
             if (!isValidQueenMove(start , end)){
+                return;
+            }
+        }
+
+        // Validate King movement
+        else if(selectedPiece.dataset.type === "king"){
+            if (!isValidKingMove(start , end)){
                 return;
             }
         }
