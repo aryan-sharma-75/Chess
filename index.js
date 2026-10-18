@@ -1,6 +1,9 @@
 console.log("Chess game project started ");
 let div = document.getElementById("chessboard");
+const turnDisplay = document.querySelector("#turn-display");
 let square = div;
+
+let currentTurn = "white";
 
 // Rendering chess board
 for(let i = 1; i <= 8 ; i++){
@@ -438,6 +441,10 @@ for(let piece of pieces){
 
     pieceImage.addEventListener("click", (event) => {
 
+    if (pieceImage.dataset.color !== currentTurn){
+        return;
+    }
+
     // Let the square's click handler validate a capture
     if (
         selectedPiece !== null &&
@@ -540,5 +547,14 @@ for (let square of div.children) {
 
         selectedPiece = null;
         selectedSquare = null;
+
+        // Turn management
+        if(currentTurn === "white"){
+            currentTurn = "black";
+        } else{
+            currentTurn = "white";
+        }
+
+        turnDisplay.textContent = "Turn : " + currentTurn;
     });
 }
