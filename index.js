@@ -399,6 +399,10 @@ function isValidRookMove(start , end){
     
 }
 
+function isValidQueenMove(start , end){
+    return isValidRookMove(start , end) || isValidBishopMove(start , end);
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -486,6 +490,13 @@ for (let square of div.children) {
         // Validate rook movement
         else if(selectedPiece.dataset.type === "rook"){
             if (!isValidRookMove(start , end)){
+                return;
+            }
+        }
+
+        // Validate queen movement
+        else if(selectedPiece.dataset.type === "queen"){
+            if (!isValidQueenMove(start , end)){
                 return;
             }
         }
