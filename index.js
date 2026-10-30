@@ -428,7 +428,7 @@ function isValidKingMove(start , end){
 
 function isValidMove(start , end , piece){
 
-    if(piece.dataset.type == "pawn"){
+    if(piece.dataset.type === "pawn"){
         return isValidPawnMove(start , end , piece.dataset.color);
     }
     else if(piece.dataset.type === "knight"){
@@ -452,6 +452,7 @@ function isValidMove(start , end , piece){
 function clearHighlights() {
     for (let square of div.children) {
         square.classList.remove("valid-move");
+        square.classList.remove("valid-move-red");
 
         if (square.dataset.originalColor) {
             square.style.backgroundColor = square.dataset.originalColor;
@@ -467,11 +468,15 @@ function  highlightValidMoves(){
     for(let square of div.children){
         let end = Array.from(div.children).indexOf(square);
         let targetImage = square.querySelector("img");
-        if (
-            isValidMove(start, end, selectedPiece) &&
-            (targetImage === null || selectedPiece.dataset.color !== targetImage.dataset.color)
-           ){
+        let isValid = isValidMove(start ,end , selectedPiece);
+        if ( isValid && targetImage === null ){
             square.classList.add("valid-move");
+        }
+        if (
+            targetImage !== null && isValid
+             && selectedPiece.dataset.color !== targetImage.dataset.color
+            ){
+            square.classList.add("valid-move-red");
         }
     }
 
