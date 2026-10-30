@@ -290,7 +290,7 @@ function isValidPawnMove(start, end, color) {
     return false;
 }
 
-function isValidKnightMove(start , end , color){
+function isValidKnightMove(start , end){
 
     let startRow = Math.floor(start / 8);
     let startCol = start % 8;
@@ -426,6 +426,57 @@ function isValidKingMove(start , end){
     return true;
 }
 
+function isValidMove(start , end , piece){
+
+    if(piece.dataset.type == "pawn"){
+        return isValidPawnMove(start , end , piece.dataset.color);
+    }
+    else if(piece.dataset.type === "knight"){
+        return isValidKnightMove(start , end);
+    }
+    else if(piece.dataset.type === "bishop"){
+        return isValidBishopMove(start , end);
+    }
+    else if(piece.dataset.type === "rook"){
+        return isValidRookMove(start , end);
+    }
+    else if(piece.dataset.type === "queen"){
+        return isValidQueenMove(start , end);
+    }
+    else if(piece.dataset.type === "king"){
+        return isValidKingMove(start ,end);
+    }
+
+}
+
+function clearHighlights() {
+    for (let square of div.children) {
+        square.classList.remove("valid-move");
+
+        if (square.dataset.originalColor) {
+            square.style.backgroundColor = square.dataset.originalColor;
+            delete square.dataset.originalColor;
+        }
+    }
+}
+
+function  highlightValidMoves(){
+
+    let start = Array.from(div.children).indexOf(selectedSquare);
+
+    for(let square of div.children){
+        let end = Array.from(div.children).indexOf(square);
+        let targetImage = square.querySelector("img");
+        if (
+            isValidMove(start, end, selectedPiece) &&
+            (targetImage === null || selectedPiece.dataset.color !== targetImage.dataset.color)
+           ){
+            square.classList.add("valid-move");
+        }
+    }
+
+}
+
 // rendering pieces on the board at their starting position 
 let selectedPiece = null;
 let selectedSquare = null;
@@ -455,6 +506,8 @@ for(let piece of pieces){
 
     event.stopPropagation();
 
+    clearHighlights();
+
     if (selectedSquare !== null) {
         selectedSquare.style.backgroundColor =
             selectedSquare.dataset.originalColor;
@@ -469,6 +522,8 @@ for(let piece of pieces){
 
     selectedPiece = pieceImage;
     selectedSquare = currentSquare;
+
+    highlightValidMoves();
 });
 
     div.children[piece.position].appendChild(pieceImage);
@@ -493,47 +548,11 @@ for (let square of div.children) {
         let start = Array.from(div.children).indexOf(selectedSquare);
         let end = Array.from(div.children).indexOf(square);
 
-        // Validate pawn movement
-        if (selectedPiece.dataset.type === "pawn") {
-            if (!isValidPawnMove(start, end, selectedPiece.dataset.color)) {
-                return;
-            }
+        // check valid move
+        if(!isValidMove(start , end , selectedPiece)){
+            return;
         }
-
-        // Validate knight movement
-        else if(selectedPiece.dataset.type === "knight"){
-            if (!isValidKnightMove(start, end ,selectedPiece.dataset.color)){
-                return;
-            }
-        }
-
-        // Validate bishop movement
-        else if(selectedPiece.dataset.type === "bishop"){
-            if (!isValidBishopMove(start , end)){
-                return;
-            }
-        }
-
-        // Validate rook movement
-        else if(selectedPiece.dataset.type === "rook"){
-            if (!isValidRookMove(start , end)){
-                return;
-            }
-        }
-
-        // Validate queen movement
-        else if(selectedPiece.dataset.type === "queen"){
-            if (!isValidQueenMove(start , end)){
-                return;
-            }
-        }
-
-        // Validate King movement
-        else if(selectedPiece.dataset.type === "king"){
-            if (!isValidKingMove(start , end)){
-                return;
-            }
-        }
+        clearHighlights();
 
         // Capture an opponent's piece if present
         if (targetImage !== null) {
@@ -541,9 +560,6 @@ for (let square of div.children) {
         }
 
         square.appendChild(selectedPiece);
-
-        selectedSquare.style.backgroundColor =
-            selectedSquare.dataset.originalColor;
 
         selectedPiece = null;
         selectedSquare = null;
