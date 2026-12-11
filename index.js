@@ -224,6 +224,37 @@ let pieces = [
     },
 ];
 
+function isKingInCheck(color){
+
+    let king = div.querySelector(
+        `img[data-type="king"][data-color="${color}"]`
+    );
+
+    if (king === null) {
+        return false;
+    }
+
+    let kingSquare = king.parentElement;
+    let kingPosition = Array.from(div.children).indexOf(kingSquare);
+
+    let opponentColor = color === "white" ? "black" : "white";
+
+    let opponentPieces = div.querySelectorAll(
+        `img[data-color="${opponentColor}"]`
+    );
+
+    for (let piece of opponentPieces) {
+        let pieceSquare = piece.parentElement;
+        let piecePosition = Array.from(div.children).indexOf(pieceSquare);
+    }
+
+    return isSquareAttacked(kingPosition, opponentColor);
+}
+
+function isSquareAttacked(position, attackerColor) {
+
+}
+
 function isValidPawnMove(start, end, color) {
 
     let startColumn = start % 8;
