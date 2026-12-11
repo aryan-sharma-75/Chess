@@ -501,6 +501,17 @@ for(let piece of pieces){
         return;
     }
 
+    // deselection code
+    event.stopPropagation();
+
+    if (pieceImage === selectedPiece) {
+        clearHighlights();
+        selectedPiece = null;
+        selectedSquare = null;
+
+        return;
+    }
+
     // Let the square's click handler validate a capture
     if (
         selectedPiece !== null &&
@@ -508,8 +519,6 @@ for(let piece of pieces){
     ) {
         return;
     }
-
-    event.stopPropagation();
 
     clearHighlights();
 
