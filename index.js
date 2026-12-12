@@ -9,6 +9,7 @@ let currentTurn = "white";
 for(let i = 1; i <= 8 ; i++){
     for(let j = 1; j <= 8; j++){
         square = document.createElement("div");
+        square.classList.add("square");
         div.appendChild(square);
         square.style.width = "60px";
         square.style.height = "60px";
@@ -406,6 +407,73 @@ function isLegalMove(start, end, piece) {
     return !isCheck;
 }
 
+function highlightKingInCheck() {
+
+    let colors = ["white", "black"];
+
+     // Remove previous check highlights
+        for(let square of div.children){
+            square.classList.remove("king-in-check");
+        }
+
+    colors.forEach(color => {
+
+        let king = div.querySelector(
+            `img[data-type="king"][data-color="${color}"]`
+        );
+
+        // Highlight king if it is in check
+        if (isKingInCheck(color)) {
+            king.parentElement.classList.add("king-in-check");
+        }
+
+    });
+}
+
+function hasAnyLegalMoves(color) {
+
+    let pieces = div.querySelectorAll(`img[data-color="${color}"]`);
+    let squares = div.querySelectorAll(".square");
+
+    for(let piece of pieces){
+        for(let square of squares){
+            let start = Array.from(div.children).indexOf(piece.parentElement);
+            let end = Array.from(div.children).indexOf(square);
+
+            let targetImage = square.querySelector("img");
+
+            // Don't allow capturing our own pieces
+            if (targetImage !== null && targetImage.dataset.color === color) {
+                continue;
+            }
+
+            if (isValidMove(start, end, piece) && isLegalMove(div.children[start], square, piece)) {
+                return true;
+            }
+        }
+    }
+    return false;
+
+}
+
+function checkGameStatus(color) {
+    let check = isKingInCheck(color)
+    let legalMove = hasAnyLegalMoves(color)
+
+    if(check && !legalMove){
+        console.log("Checkmate");
+    }
+    else if(check && legalMove){
+        console.log("Check")
+    }
+    else if(!check && legalMove){
+        console.log("Normal");
+    }
+    else if(!check && !legalMove){
+        console.log("Stalemate");
+    }
+}
+
 function isValidPawnMove(start, end, color) {
 
     let startColumn = start % 8;
@@ -419,10 +487,10 @@ function isValidPawnMove(start, end, color) {
             return div.children[end].querySelector("img") === null;
         }
 
-        if(startColumn > 0 && end === start - 9 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+        if(startColumn > 0 && end === start - 9 && targetImage !== null && targetImage.dataset.color !== color){
             return true;
         }
-        if(startColumn < 7 && end === start - 7 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+        if(startColumn < 7 && end === start - 7 && targetImage !== null && targetImage.dataset.color !== color){
             return true;
         }
 
@@ -448,10 +516,10 @@ function isValidPawnMove(start, end, color) {
             return div.children[end].querySelector("img") === null;
         }
         
-        if(startColumn > 0 && end === start + 7 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+        if(startColumn > 0 && end === start + 7 && targetImage !== null && targetImage.dataset.color !== color){
             return true;
         }
-        if(startColumn < 7 && end === start + 9 && targetImage !== null && targetImage.dataset.color !== selectedPiece.dataset.color){
+        if(startColumn < 7 && end === start + 9 && targetImage !== null && targetImage.dataset.color !== color){
             return true;
         }
 
@@ -470,27 +538,6 @@ function isValidPawnMove(start, end, color) {
     }
 
     return false;
-}
-
-function highlightKingInCheck() {
-
-    let colors = ["white", "black"];
-
-    colors.forEach(color => {
-
-        let king = div.querySelector(
-            `img[data-type="king"][data-color="${color}"]`
-        );
-
-        // Remove previous check highlight
-        king.parentElement.classList.remove("king-in-check");
-
-        // Highlight king if it is in check
-        if (isKingInCheck(color)) {
-            king.parentElement.classList.add("king-in-check");
-        }
-
-    });
 }
 
 function isValidKnightMove(start , end){
@@ -797,5 +844,9 @@ for (let square of div.children) {
         turnDisplay.textContent = "Turn : " + currentTurn;
 
         highlightKingInCheck();
+        checkGameStatus(currentTurn);
     });
 }
+
+console.log("White legal moves:", hasAnyLegalMoves("white"));
+console.log("Black legal moves:", hasAnyLegalMoves("black"));
