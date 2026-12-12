@@ -243,16 +243,48 @@ function isKingInCheck(color){
         `img[data-color="${opponentColor}"]`
     );
 
-    for (let piece of opponentPieces) {
-        let pieceSquare = piece.parentElement;
-        let piecePosition = Array.from(div.children).indexOf(pieceSquare);
-    }
-
     return isSquareAttacked(kingPosition, opponentColor);
 }
 
 function isSquareAttacked(position, attackerColor) {
 
+    let attackerPieces = div.querySelectorAll(
+        `img[data-color="${attackerColor}"]`
+    );
+
+    for (let piece of attackerPieces) {
+
+        let pieceType = piece.dataset.type;
+
+        if (pieceType === "pawn") {
+            
+            let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+            let pieceColumn = piecePosition % 8;
+
+            if (attackerColor === "white") {
+            
+                if (pieceColumn < 7 && position === piecePosition - 7) {
+                    return true;
+                }
+            
+                if (pieceColumn > 0 && position === piecePosition - 9) {
+                    return true;
+                }
+            }
+            else{
+                
+                if (pieceColumn > 0 && position === piecePosition + 7) {
+                    return true;
+                }
+            
+                if (pieceColumn < 7 && position === piecePosition + 9) {
+                    return true;
+                }
+            }
+        }
+        
+    }
+    return false;
 }
 
 function isValidPawnMove(start, end, color) {
