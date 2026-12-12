@@ -282,8 +282,99 @@ function isSquareAttacked(position, attackerColor) {
                 }
             }
         }
+
+        if(pieceType === "knight"){
+            let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+
+            let row = Math.floor(piecePosition / 8); 
+            let column = piecePosition % 8;          
+
+            let targetRow = Math.floor(position / 8);
+            let targetColumn = position % 8;
+
+            let rowDifference = Math.abs(row - targetRow);
+            let columnDifference = Math.abs(column - targetColumn);
+
+            if ((rowDifference === 2 && columnDifference === 1) || (rowDifference === 1 && columnDifference === 2)) {
+                return true;
+            }
+        }
+
+        if (pieceType === "bishop"){
+            let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+
+            let row = Math.floor(piecePosition / 8); 
+            let column = piecePosition % 8;     
+
+            let targetRow = Math.floor(position / 8);
+            let targetColumn = position % 8;
+
+            let rowDifference = Math.abs(row - targetRow);
+            let columnDifference = Math.abs(column - targetColumn);
+
+            
+            if (rowDifference === columnDifference && isValidMove(piecePosition, position, piece) ) {
+                return true;
+            }
+
+        }
+
+        if (pieceType === "rook"){
+            let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+
+            let row = Math.floor(piecePosition / 8); 
+            let column = piecePosition % 8;     
+
+            let targetRow = Math.floor(position / 8);
+            let targetColumn = position % 8;
+
+            let rowDifference = Math.abs(row - targetRow);
+            let columnDifference = Math.abs(column - targetColumn);
+
+            
+            if ((rowDifference === 0 || columnDifference === 0) && isValidMove(piecePosition, position, piece) ) {
+                return true;
+            }
+
+        }
         
-    }
+        if(pieceType === "queen"){
+            let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+
+            let row = Math.floor(piecePosition / 8); 
+            let column = piecePosition % 8;     
+
+            let targetRow = Math.floor(position / 8);
+            let targetColumn = position % 8;
+
+            let rowDifference = Math.abs(row - targetRow);
+            let columnDifference = Math.abs(column - targetColumn);
+
+            
+            if ( ((rowDifference === 0 || columnDifference === 0)|| (rowDifference === columnDifference)) && isValidMove(piecePosition, position, piece) ) {
+                return true;
+            }
+        }
+
+            if (pieceType === "king") {
+                let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+
+            let row = Math.floor(piecePosition / 8); 
+            let column = piecePosition % 8;     
+
+            let targetRow = Math.floor(position / 8);
+            let targetColumn = position % 8;
+
+            let rowDifference = Math.abs(row - targetRow);
+            let columnDifference = Math.abs(column - targetColumn);
+
+            
+            if (rowDifference <= 1 && columnDifference <= 1 && (rowDifference !== 0 || columnDifference !== 0)) {
+                return true;
+            }
+        }
+
+    
     return false;
 }
 
@@ -650,4 +741,5 @@ for (let square of div.children) {
 
         turnDisplay.textContent = "Turn : " + currentTurn;
     });
+}
 }
