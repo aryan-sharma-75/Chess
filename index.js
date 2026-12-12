@@ -4,6 +4,7 @@ const turnDisplay = document.querySelector("#turn-display");
 let square = div;
 
 let currentTurn = "white";
+let gameOver = false;
 
 // Rendering chess board
 for(let i = 1; i <= 8 ; i++){
@@ -462,6 +463,11 @@ function checkGameStatus(color) {
 
     if(check && !legalMove){
         console.log("Checkmate");
+        gameOver = true;
+
+        let winner = color === "white" ? "Black" : "White";
+        turnDisplay.textContent = `${winner} Wins! Checkmate`;
+
     }
     else if(check && legalMove){
         console.log("Check")
@@ -471,6 +477,9 @@ function checkGameStatus(color) {
     }
     else if(!check && !legalMove){
         console.log("Stalemate");
+        gameOver = true;
+
+        turnDisplay.textContent = "Draw! Stalemate";
     }
 }
 
@@ -749,6 +758,10 @@ for(let piece of pieces){
 
     pieceImage.addEventListener("click", (event) => {
 
+        if (gameOver) {
+            return;
+        }
+
     if (pieceImage.dataset.color !== currentTurn){
         return;
     }
@@ -797,6 +810,11 @@ for(let piece of pieces){
 
 for (let square of div.children) {
     square.addEventListener("click", () => {
+
+        if (gameOver) {
+            return;
+        }
+
         let targetImage = square.querySelector("img");
 
         if (selectedPiece === null) {
