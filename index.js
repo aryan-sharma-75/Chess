@@ -382,6 +382,30 @@ function isLegalMove(start, end, piece) {
     // Store original square
     let originalSquare = piece.parentElement;
 
+    let isCastling = (
+        piece.dataset.type === "king" &&
+        Math.abs(end - start) === 2
+    );
+
+    let rookStart = null;
+    let rookEnd = null;
+    let rook = null;
+
+    if (isCastling) {
+
+        let color = piece.dataset.color;
+
+        if (end > start) {
+             rookStart = color === "white" ? 63 : 7;
+             rookEnd = end - 1;
+        }
+        else {
+           rookStart = color === "white" ? 56 : 0;
+           rookEnd = end + 1;
+        }
+
+        rook = div.children[rookStart].querySelector("img");
+    }
     // Store captured piece, if any
     let capturedPiece = end.querySelector("img");
 
@@ -393,11 +417,21 @@ function isLegalMove(start, end, piece) {
     // Temporarily move the piece
     end.appendChild(piece);
 
+    // Temporarily move the rook during castling
+    if (isCastling) {
+        div.children[rookEnd].appendChild(rook);
+    }
+
     // Check whether own king is in check
     let isCheck = isKingInCheck(piece.dataset.color);
 
     // Restore original position
     originalSquare.appendChild(piece);
+
+    // Restore rook to its original position
+    if (isCastling) {
+        div.children[rookStart].appendChild(rook);
+    }
 
     // Restore captured piece
     if (capturedPiece !== null) {
@@ -455,6 +489,79 @@ function hasAnyLegalMoves(color) {
     }
     return false;
 
+}
+
+function canCastle(color , side){
+
+    let king = div.querySelector(`img[data-type="king"][data-color="${color}"]`);
+
+    if(!king || king.dataset.hasMoved === "true"){
+        return false;
+    }
+
+    let rookPosition;
+
+        if (color === "white" && side === "king") {
+            rookPosition = 63;
+        }
+        else if (color === "white" && side === "queen") {
+            rookPosition = 56;
+        }
+        else if (color === "black" && side === "queen") {
+            rookPosition = 0;
+        }else if (color === "black" && side === "king") {
+            rookPosition = 7;
+        }
+        else{
+            return false;
+        }
+
+        let rook = div.children[rookPosition].querySelector("img");
+
+        if (rook === null || rook.dataset.type !== "rook" || rook.dataset.color !== color || rook.dataset.hasMoved === "true") {
+            return false;
+        }
+
+        let emptySquares = [];
+
+        if (side === "king") {
+            emptySquares = color === "white" ? [61, 62] : [5, 6];
+        }
+        else if (side === "queen") {
+            emptySquares = color === "white" ? [57, 58, 59] : [1, 2, 3];
+        }
+
+        for(let position of emptySquares){
+            let piece = div.children[position].querySelector("img");
+
+            if(piece !== null){
+                return false;
+            }
+
+        }
+
+        if (isKingInCheck(color)) {
+            return false;
+        }
+
+        let kingPath = [];
+
+        if (side === "king") {
+            kingPath = color === "white" ? [61, 62] : [5, 6];
+        }
+        else if (side === "queen") {
+            kingPath = color === "white" ? [59, 58] : [3, 2];
+        }
+
+        let opponentColor = color === "white" ? "black" : "white";
+
+        for (let position of kingPath) {
+        
+            if (isSquareAttacked(position, opponentColor)) {
+                return false;
+            }
+        }
+    return true;
 }
 
 function checkGameStatus(color) {
@@ -702,9 +809,38 @@ function isValidMove(start , end , piece){
     else if(piece.dataset.type === "queen"){
         return isValidQueenMove(start , end);
     }
-    else if(piece.dataset.type === "king"){
-        return isValidKingMove(start ,end);
+
+    else if (piece.dataset.type === "king") {
+
+    // Normal king movement
+    if (isValidKingMove(start, end)) {
+        return true;
     }
+
+    // Castling must happen on the same row
+    if (Math.floor(start / 8) !== Math.floor(end / 8)) {
+        return false;
+    }
+
+    // King must start from the e-file
+    if (start % 8 !== 4) {
+        return false;
+    }
+
+    let side;
+
+    if (end % 8 === 6) {
+        side = "king";
+    }
+    else if (end % 8 === 2) {
+        side = "queen";
+    }
+    else {
+        return false;
+    }
+
+    return canCastle(piece.dataset.color, side);
+}
 
 }
 
@@ -755,6 +891,7 @@ for(let piece of pieces){
 
     pieceImage.dataset.color = piece.color;
     pieceImage.dataset.type = piece.type;
+    pieceImage.dataset.hasMoved = "false";
 
     pieceImage.addEventListener("click", (event) => {
 
@@ -848,6 +985,33 @@ for (let square of div.children) {
         }
 
         square.appendChild(selectedPiece);
+        selectedPiece.dataset.hasMoved = "true";
+
+        if (
+            selectedPiece.dataset.type === "king" &&
+            Math.abs(end - start) === 2
+        ) {
+            let rookStart;
+            let rookEnd;
+        
+            let color = selectedPiece.dataset.color;
+        
+            if (end > start) {
+                // Kingside
+                rookStart = color === "white" ? 63 : 7;
+                rookEnd = end - 1;
+            }
+            else {
+                // Queenside
+                rookStart = color === "white" ? 56 : 0;
+                rookEnd = end + 1;
+            }
+        
+            let rook = div.children[rookStart].querySelector("img");
+        
+            div.children[rookEnd].appendChild(rook);
+            rook.dataset.hasMoved = "true";
+        }
 
         selectedPiece = null;
         selectedSquare = null;
@@ -866,5 +1030,4 @@ for (let square of div.children) {
     });
 }
 
-console.log("White legal moves:", hasAnyLegalMoves("white"));
-console.log("Black legal moves:", hasAnyLegalMoves("black"));
+
