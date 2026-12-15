@@ -5,6 +5,7 @@ let square = div;
 
 let currentTurn = "white";
 let gameOver = false;
+let lastMove = null;
 
 // Rendering chess board
 for(let i = 1; i <= 8 ; i++){
@@ -243,7 +244,6 @@ function isKingInCheck(color){
 
     return isSquareAttacked(kingPosition, opponentColor);
 }
-
 function isSquareAttacked(position, attackerColor) {
 
     let attackerPieces = div.querySelectorAll(
@@ -382,9 +382,12 @@ function isLegalMove(start, end, piece) {
     // Store original square
     let originalSquare = piece.parentElement;
 
+    let startPosition = Array.from(div.children).indexOf(start);
+    let endPosition = Array.from(div.children).indexOf(end);    
+
     let isCastling = (
         piece.dataset.type === "king" &&
-        Math.abs(end - start) === 2
+        Math.abs(endPosition - startPosition) === 2
     );
 
     let rookStart = null;
@@ -395,7 +398,7 @@ function isLegalMove(start, end, piece) {
 
         let color = piece.dataset.color;
 
-        if (end > start) {
+        if (endPosition > startPosition) {
              rookStart = color === "white" ? 63 : 7;
              rookEnd = end - 1;
         }
@@ -409,9 +412,25 @@ function isLegalMove(start, end, piece) {
     // Store captured piece, if any
     let capturedPiece = end.querySelector("img");
 
+    let isEnPassant = (
+        piece.dataset.type === "pawn" &&
+        canEnPassant(startPosition, endPosition, piece)
+    );
+
+    let enPassantCapturedPawn = null;
+
+    if (isEnPassant) {
+        enPassantCapturedPawn = div.children[lastMove.end].querySelector("img");
+    }
+
     // Temporarily remove captured piece
     if (capturedPiece !== null) {
         capturedPiece.remove();
+    }
+
+    // Temporarily remove En Passant captured pawn
+    if (isEnPassant) {
+        enPassantCapturedPawn.remove();
     }
 
     // Temporarily move the piece
@@ -436,6 +455,11 @@ function isLegalMove(start, end, piece) {
     // Restore captured piece
     if (capturedPiece !== null) {
         end.appendChild(capturedPiece);
+    }
+
+    // Restore En Passant captured pawn
+    if (isEnPassant) {
+        div.children[lastMove.end].appendChild(enPassantCapturedPawn);
     }
 
     // Return result
@@ -561,6 +585,70 @@ function canCastle(color , side){
                 return false;
             }
         }
+    return true;
+}
+
+function canEnPassant(start, end, piece) {
+
+    if (lastMove === null) {
+        return false;
+    }
+
+    if (
+        lastMove.piece !== "pawn" ||
+        !lastMove.isTwoSquareMove ||
+        lastMove.color === piece.dataset.color
+    ) {
+        return false;
+    }
+
+    let startRow = Math.floor(start / 8);
+    let startCol = start % 8;
+
+    let lastMoveEndRow = Math.floor(lastMove.end / 8);
+    let lastMoveEndCol = lastMove.end % 8;
+
+    if (
+        startRow !== lastMoveEndRow ||
+        Math.abs(startCol - lastMoveEndCol) !== 1
+    ) {
+        return false;
+    }
+
+    let endRow = Math.floor(end / 8);
+    let endCol = end % 8;
+
+    if (piece.dataset.color === "white") {
+        if (endRow !== startRow - 1) {
+            return false;
+        }
+    }
+    else {
+        if (endRow !== startRow + 1) {
+            return false;
+        }
+    }
+
+    if (endCol !== lastMoveEndCol) {
+        return false;
+    }
+
+    let targetPiece = div.children[end].querySelector("img");
+
+    if (targetPiece !== null) {
+        return false;
+    }
+
+    let adjacentPiece = div.children[lastMove.end].querySelector("img");
+
+    if (
+        adjacentPiece === null ||
+        adjacentPiece.dataset.type !== "pawn" ||
+        adjacentPiece.dataset.color === piece.dataset.color
+        ) {
+        return false;
+    }
+
     return true;
 }
 
@@ -795,6 +883,10 @@ function isValidKingMove(start , end){
 function isValidMove(start , end , piece){
 
     if(piece.dataset.type === "pawn"){
+        if (canEnPassant(start, end, piece)) {
+            return true;
+        }
+
         return isValidPawnMove(start , end , piece.dataset.color);
     }
     else if(piece.dataset.type === "knight"){
@@ -984,8 +1076,28 @@ for (let square of div.children) {
             targetImage.remove();
         }
 
+        // Handle En Passant capture
+        if (
+            selectedPiece.dataset.type === "pawn" &&
+            canEnPassant(start, end, selectedPiece)
+        ) {
+            let capturedPawn = div.children[lastMove.end].querySelector("img");
+        
+            capturedPawn.remove();
+        }
+
         square.appendChild(selectedPiece);
         selectedPiece.dataset.hasMoved = "true";
+        let startRow = Math.floor(start / 8);
+        let endRow = Math.floor(end / 8);
+
+        lastMove = {
+            piece: selectedPiece.dataset.type,
+            color: selectedPiece.dataset.color,
+            start: start,
+            end: end,
+            isTwoSquareMove: Math.abs(endRow - startRow) === 2
+        };
 
         if (
             selectedPiece.dataset.type === "king" &&
