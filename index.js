@@ -10,21 +10,24 @@ let promotionPending = false;
 let pendingPromotionPawn = null;
 
 // Rendering chess board
-for(let i = 1; i <= 8 ; i++){
-    for(let j = 1; j <= 8; j++){
-        square = document.createElement("div");
-        square.classList.add("square");
-        div.appendChild(square);
-        square.style.width = "60px";
-        square.style.height = "60px";
-        
-        if((i+j) % 2 === 0){
-            square.style.backgroundColor = "#eeeed2";
-        }else{
-            square.style.backgroundColor = "#769656";
+function createBoard(){
+    for(let i = 1; i <= 8 ; i++){
+        for(let j = 1; j <= 8; j++){
+            square = document.createElement("div");
+            square.classList.add("square");
+            div.appendChild(square);
+            square.style.width = "60px";
+            square.style.height = "60px";
+
+            if((i+j) % 2 === 0){
+                square.style.backgroundColor = "#eeeed2";
+            }else{
+                square.style.backgroundColor = "#769656";
+            }
         }
     }
 }
+createBoard();
 
 // pieces information
 let pieces = [
@@ -977,7 +980,8 @@ function  highlightValidMoves(){
 let selectedPiece = null;
 let selectedSquare = null;
 
-for(let piece of pieces){
+function placePieces(){
+    for(let piece of pieces){
     let pieceImage = document.createElement("img");
     pieceImage.src = piece.image;
     pieceImage.style.height = "60px";
@@ -1042,8 +1046,11 @@ for(let piece of pieces){
 
     div.children[piece.position].appendChild(pieceImage);
 }
+}
+placePieces();
 
-for (let square of div.children) {
+function addSquareListeners(){
+    for (let square of div.children) {
     square.addEventListener("click", () => {
 
         if (gameOver) {
@@ -1164,6 +1171,8 @@ for (let square of div.children) {
         checkGameStatus(currentTurn);
     });
 }
+}
+addSquareListeners();
 
 // Handle pawn promotion choice
 document.querySelectorAll("#promotion-options button").forEach(button => {
@@ -1193,5 +1202,37 @@ document.querySelectorAll("#promotion-options button").forEach(button => {
     });
 
 });
+
+function resetGame() {
+    // Clear the existing board
+    div.innerHTML = "";
+
+    // Reset game variables
+    currentTurn = "white";
+    gameOver = false;
+    lastMove = null;
+    promotionPending = false;
+    pendingPromotionPawn = null;
+    selectedPiece = null;
+    selectedSquare = null;
+
+    // Reset turn display
+    turnDisplay.textContent = `Turn : ${currentTurn}`;
+
+    // Hide promotion modal
+    document.getElementById("promotion-modal").style.display = "none";
+
+    // Recreate the game
+    createBoard();
+    placePieces();
+    addSquareListeners();
+}
+
+const restartBtn = document.querySelector("#restart-btn");
+restartBtn.addEventListener("click", () => {
+    resetGame();
+});
+
+
 
 
