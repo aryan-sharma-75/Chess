@@ -6,6 +6,8 @@ let square = div;
 let currentTurn = "white";
 let gameOver = false;
 let lastMove = null;
+let promotionPending = false;
+let pendingPromotionPawn = null;
 
 // Rendering chess board
 for(let i = 1; i <= 8 ; i++){
@@ -400,11 +402,11 @@ function isLegalMove(start, end, piece) {
 
         if (endPosition > startPosition) {
              rookStart = color === "white" ? 63 : 7;
-             rookEnd = end - 1;
+             rookEnd = endPosition - 1;
         }
         else {
            rookStart = color === "white" ? 56 : 0;
-           rookEnd = end + 1;
+           rookEnd = endPosition + 1;
         }
 
         rook = div.children[rookStart].querySelector("img");
@@ -991,6 +993,10 @@ for(let piece of pieces){
             return;
         }
 
+        if(promotionPending){
+            return;
+        }
+
     if (pieceImage.dataset.color !== currentTurn){
         return;
     }
@@ -1041,6 +1047,10 @@ for (let square of div.children) {
     square.addEventListener("click", () => {
 
         if (gameOver) {
+            return;
+        }
+
+        if(promotionPending){
             return;
         }
 
@@ -1125,6 +1135,19 @@ for (let square of div.children) {
             rook.dataset.hasMoved = "true";
         }
 
+        // Check for pawn promotion
+        if (selectedPiece.dataset.type === "pawn" && (endRow === 0 || endRow === 7)) {
+            promotionPending = true;
+            pendingPromotionPawn = selectedPiece;
+
+            document.getElementById("promotion-modal").style.display = "block";
+
+            selectedPiece = null;
+            selectedSquare = null;
+
+            return;
+        }
+
         selectedPiece = null;
         selectedSquare = null;
 
@@ -1141,5 +1164,34 @@ for (let square of div.children) {
         checkGameStatus(currentTurn);
     });
 }
+
+// Handle pawn promotion choice
+document.querySelectorAll("#promotion-options button").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        let selectedType = button.dataset.piece;
+        let color = pendingPromotionPawn.dataset.color;
+
+        // Change pawn into the selected piece
+        pendingPromotionPawn.dataset.type = selectedType;
+        pendingPromotionPawn.src = `images/pieces/${color}/${selectedType}.png`;
+
+        // Close promotion box
+        document.getElementById("promotion-modal").style.display = "none";
+
+        pendingPromotionPawn = null;
+        promotionPending = false;
+
+        // Switch turn
+        currentTurn = currentTurn === "white" ? "black" : "white";
+        turnDisplay.textContent = `Turn : ${currentTurn}`;
+
+        // Update game status
+        highlightKingInCheck();
+        checkGameStatus(currentTurn);
+    });
+
+});
 
 
