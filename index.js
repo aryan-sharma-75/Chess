@@ -8,6 +8,27 @@ let gameOver = false;
 let lastMove = null;
 let promotionPending = false;
 let pendingPromotionPawn = null;
+let moveHistory = [];
+const moveList = document.querySelector("#move-list");
+
+const pieceNotation = {
+    king: "K",
+    queen: "Q",
+    rook: "R",
+    bishop: "B",
+    knight: "N",
+    pawn: ""
+};
+
+function getSquareName(position){
+    let row = Math.floor(position / 8);
+    let col = position % 8;
+    
+    let colNum = String.fromCharCode(col + 97);
+    let rowNum = 8 - row;
+
+    return colNum+rowNum;
+}
 
 // Rendering chess board
 function createBoard(){
@@ -1103,6 +1124,24 @@ function addSquareListeners(){
             capturedPawn.remove();
         }
 
+        let pieceType = selectedPiece.dataset.type;
+        let pieceColor = selectedPiece.dataset.color;
+
+        let notation = pieceNotation[pieceType];
+        let startSquare = getSquareName(start);
+        let endSquare = getSquareName(end);
+        
+        let moveText = `${notation}${startSquare} -> ${endSquare}`;
+
+        moveHistory.push({
+            color: pieceColor,
+            text: moveText
+        });
+
+        let li = document.createElement("li");
+        li.textContent = `${pieceColor}: ${moveText}`;
+        moveList.appendChild(li);
+
         square.appendChild(selectedPiece);
         selectedPiece.dataset.hasMoved = "true";
         let startRow = Math.floor(start / 8);
@@ -1226,12 +1265,18 @@ function resetGame() {
     createBoard();
     placePieces();
     addSquareListeners();
+
+    // Reset move history
+    moveHistory = [];
+    moveList.innerHTML = "";
 }
 
 const restartBtn = document.querySelector("#restart-btn");
 restartBtn.addEventListener("click", () => {
     resetGame();
 });
+
+
 
 
 
