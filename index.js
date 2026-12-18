@@ -10,6 +10,8 @@ let promotionPending = false;
 let pendingPromotionPawn = null;
 let moveHistory = [];
 const moveList = document.querySelector("#move-list");
+const capturedWhite = document.querySelector("#captured-white");
+const capturedBlack = document.querySelector("#captured-black");
 
 const pieceNotation = {
     king: "K",
@@ -687,14 +689,14 @@ function checkGameStatus(color) {
         gameOver = true;
 
         let winner = color === "white" ? "Black" : "White";
-        turnDisplay.textContent = `${winner} Wins! Checkmate`;
+        turnDisplay.textContent = `Checkmate! ${winner} Wins!`;
 
     }
     else if(check && legalMove){
-        console.log("Check")
+        turnDisplay.textContent = `${color} is in Check!`;
     }
     else if(!check && legalMove){
-        console.log("Normal");
+        turnDisplay.textContent = `${color}'s Turn`;
     }
     else if(!check && !legalMove){
         console.log("Stalemate");
@@ -1111,6 +1113,23 @@ function addSquareListeners(){
 
         // Capture an opponent's piece if present
         if (targetImage !== null) {
+            let capturedPiece = {
+                type: targetImage.dataset.type,
+                color: targetImage.dataset.color,
+                src: targetImage.src
+            };
+
+            let capturedImage = document.createElement("img");
+
+            capturedImage.src = capturedPiece.src;
+            capturedImage.style.width = "35px";
+
+            if (capturedPiece.color === "white") {
+            capturedWhite.appendChild(capturedImage);
+            } else {
+            capturedBlack.appendChild(capturedImage);
+            }
+
             targetImage.remove();
         }
 
@@ -1269,9 +1288,12 @@ function resetGame() {
     // Reset move history
     moveHistory = [];
     moveList.innerHTML = "";
+
+    capturedWhite.innerHTML = "";
+    capturedBlack.innerHTML = "";
 }
 
-const restartBtn = document.querySelector("#restart-btn");
+const restartBtn = document.querySelector("#restart-btn");  
 restartBtn.addEventListener("click", () => {
     resetGame();
 });
