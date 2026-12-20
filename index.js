@@ -39,8 +39,8 @@ function createBoard(){
             square = document.createElement("div");
             square.classList.add("square");
             div.appendChild(square);
-            square.style.width = "70px";
-            square.style.height = "70px";
+            // square.style.width = "70px";
+            // square.style.height = "70px";
 
             if((i+j) % 2 === 0){
                 square.style.backgroundColor = "#eeeed2";
@@ -1007,8 +1007,8 @@ function placePieces(){
     for(let piece of pieces){
     let pieceImage = document.createElement("img");
     pieceImage.src = piece.image;
-    pieceImage.style.height = "60px";
-    pieceImage.style.width = "60px";
+    // pieceImage.style.height = "60px";
+    // pieceImage.style.width = "60px";
 
     pieceImage.dataset.color = piece.color;
     pieceImage.dataset.type = piece.type;
