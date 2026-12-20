@@ -1,45 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess..</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-    <h2>Chess Game</h2>
+    <header>
+        <h2>Chess Game</h2>
+        <p id="turn-display">Turn : white </p>
+    </header>
 
-    <p id="turn-display">Turn : white </p>
-    <button id="restart-btn">Restart Game</button>
+    <main class="game-container">
+        <section class="board-section">
 
-    <div id="chessboard"></div>
-    <div id="move-history">
-        <h3>Move History</h3>
-        <ol id="move-list"></ol>
-    </div>
+            <div class="board-wrapper">
+                <div class="rank-labels">
+                    <span>8</span>
+                    <span>7</span>
+                    <span>6</span>
+                    <span>5</span>
+                    <span>4</span>
+                    <span>3</span>
+                    <span>2</span>
+                    <span>1</span>
+                </div>
 
-    <div id="captured-pieces">
-        <div>
-            <h3>Captured White Pieces</h3>
-            <div id="captured-white"></div>
-        </div>
-        <div>
-            <h3>Captured Black Pieces</h3>
-            <div id="captured-black"></div>
-        </div>
-    </div>
-    <div id="promotion-modal">
+                <div class="board-container">
+                    <div id="chessboard"></div>
 
-    <h3>Choose your piece</h3>
+                    <div class="file-labels">
+                        <span>a</span>
+                        <span>b</span>
+                        <span>c</span>
+                        <span>d</span>
+                        <span>e</span>
+                        <span>f</span>
+                        <span>g</span>
+                        <span>h</span>
+                    </div>
+                </div>
+            </div>
 
-    <div id="promotion-options">
-        <button data-piece="queen">Queen</button>
-        <button data-piece="rook">Rook</button>
-        <button data-piece="bishop">Bishop</button>
-        <button data-piece="knight">Knight</button>
-    </div>
+            <div id="promotion-modal">
 
-</div>
+                <h3>Choose your piece</h3>
+
+                <div id="promotion-options">
+                    <button data-piece="queen">
+                        <img src="images/pieces/white/queen.png" alt="Queen">
+                    </button>
+                    <button data-piece="rook">
+                        <img src="images/pieces/white/rook.png" alt="Rook">
+                    </button>
+                    <button data-piece="bishop">
+                        <img src="images/pieces/white/bishop.png" alt="Bishop">
+                    </button>
+                    <button data-piece="knight">
+                        <img src="images/pieces/white/knight.png" alt="Knight">
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="info-section">
+
+            <button id="restart-btn">Restart Game</button>
+
+            <div id="captured-pieces">
+                <div>
+                    <h3>Captured White Pieces</h3>
+                    <div id="captured-white"></div>
+                </div>
+                <div>
+                    <h3>Captured Black Pieces</h3>
+                    <div id="captured-black"></div>
+                </div>
+            </div>
+
+            <div id="move-history">
+                <h3>Move History</h3>
+                <ol id="move-list"></ol>
+            </div>
+
+        </section>
+    </main>
+
     <script src="index.js"></script>
 </body>
+
 </html>

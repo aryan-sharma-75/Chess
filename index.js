@@ -39,8 +39,8 @@ function createBoard(){
             square = document.createElement("div");
             square.classList.add("square");
             div.appendChild(square);
-            square.style.width = "60px";
-            square.style.height = "60px";
+            square.style.width = "70px";
+            square.style.height = "70px";
 
             if((i+j) % 2 === 0){
                 square.style.backgroundColor = "#eeeed2";
@@ -976,7 +976,7 @@ function clearHighlights() {
     }
 }
 
-function  highlightValidMoves(){
+function highlightValidMoves(){
 
     let start = Array.from(div.children).indexOf(selectedSquare);
 
@@ -1160,6 +1160,8 @@ function addSquareListeners(){
         let li = document.createElement("li");
         li.textContent = `${pieceColor}: ${moveText}`;
         moveList.appendChild(li);
+
+        moveList.scrollTop = moveList.scrollHeight;
 
         square.appendChild(selectedPiece);
         selectedPiece.dataset.hasMoved = "true";
