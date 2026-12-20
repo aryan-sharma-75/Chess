@@ -128,6 +128,17 @@ header h2 {
     background-color: #5d7d3e;
 }
 
+#restart-btn i {
+    margin-right: 8px;
+    font-size: 18px;
+}
+
+#captured-pieces h3 i,
+#move-history h3 i,
+header h2 i {
+    margin-right: 8px;
+}
+
 #captured-pieces,
 #move-history {
     background-color: #262626;

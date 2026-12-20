@@ -6,11 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chess..</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 </head>
 
 <body>
     <header>
-        <h2>Chess Game</h2>
+        <h2>
+            <i class="fa-solid fa-chess-knight"></i>
+            Chess Game
+        </h2>
+
         <p id="turn-display">Turn : white </p>
     </header>
 
@@ -69,21 +74,33 @@
 
         <section class="info-section">
 
-            <button id="restart-btn">Restart Game</button>
+            <button id="restart-btn">
+                <i class="fa-solid fa-rotate-right"></i>
+                Restart Game
+            </button>
 
             <div id="captured-pieces">
                 <div>
-                    <h3>Captured White Pieces</h3>
+                    <h3>
+                        <i class="fa-solid fa-trophy"></i>
+                        Captured White Pieces
+                    </h3>
                     <div id="captured-white"></div>
                 </div>
                 <div>
-                    <h3>Captured Black Pieces</h3>
+                    <h3>
+                        <i class="fa-solid fa-trophy"></i>
+                        Captured Black Pieces
+                    </h3>
                     <div id="captured-black"></div>
                 </div>
             </div>
 
             <div id="move-history">
-                <h3>Move History</h3>
+                <h3>
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Move History
+                </h3>
                 <ol id="move-list"></ol>
             </div>
 
