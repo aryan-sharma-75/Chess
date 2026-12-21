@@ -22,29 +22,29 @@ const pieceNotation = {
     pawn: ""
 };
 
-function getSquareName(position){
+function getSquareName(position) {
     let row = Math.floor(position / 8);
     let col = position % 8;
-    
+
     let colNum = String.fromCharCode(col + 97);
     let rowNum = 8 - row;
 
-    return colNum+rowNum;
+    return colNum + rowNum;
 }
 
 // Rendering chess board
-function createBoard(){
-    for(let i = 1; i <= 8 ; i++){
-        for(let j = 1; j <= 8; j++){
+function createBoard() {
+    for (let i = 1; i <= 8; i++) {
+        for (let j = 1; j <= 8; j++) {
             square = document.createElement("div");
             square.classList.add("square");
             div.appendChild(square);
             // square.style.width = "70px";
             // square.style.height = "70px";
 
-            if((i+j) % 2 === 0){
+            if ((i + j) % 2 === 0) {
                 square.style.backgroundColor = "#eeeed2";
-            }else{
+            } else {
                 square.style.backgroundColor = "#769656";
             }
         }
@@ -56,16 +56,16 @@ createBoard();
 let pieces = [
     // king
     {
-        color : "white",
-        type : "king",
-        image : "images/pieces/white/king.png",
-        position: 60        
+        color: "white",
+        type: "king",
+        image: "images/pieces/white/king.png",
+        position: 60
     },
     {
-        color : "black",
-        type : "king",
-        image : "images/pieces/black/king.png",
-        position: 4        
+        color: "black",
+        type: "king",
+        image: "images/pieces/black/king.png",
+        position: 4
     },
     // queen
     {
@@ -255,7 +255,7 @@ let pieces = [
     },
 ];
 
-function isKingInCheck(color){
+function isKingInCheck(color) {
 
     let king = div.querySelector(
         `img[data-type="king"][data-color="${color}"]`
@@ -283,37 +283,37 @@ function isSquareAttacked(position, attackerColor) {
         let pieceType = piece.dataset.type;
 
         if (pieceType === "pawn") {
-            
+
             let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
             let pieceColumn = piecePosition % 8;
 
             if (attackerColor === "white") {
-            
+
                 if (pieceColumn < 7 && position === piecePosition - 7) {
                     return true;
                 }
-            
+
                 if (pieceColumn > 0 && position === piecePosition - 9) {
                     return true;
                 }
             }
-            else{
-                
+            else {
+
                 if (pieceColumn > 0 && position === piecePosition + 7) {
                     return true;
                 }
-            
+
                 if (pieceColumn < 7 && position === piecePosition + 9) {
                     return true;
                 }
             }
         }
 
-        if(pieceType === "knight"){
+        if (pieceType === "knight") {
             let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
 
-            let row = Math.floor(piecePosition / 8); 
-            let column = piecePosition % 8;          
+            let row = Math.floor(piecePosition / 8);
+            let column = piecePosition % 8;
 
             let targetRow = Math.floor(position / 8);
             let targetColumn = position % 8;
@@ -326,11 +326,11 @@ function isSquareAttacked(position, attackerColor) {
             }
         }
 
-        if (pieceType === "bishop"){
+        if (pieceType === "bishop") {
             let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
 
-            let row = Math.floor(piecePosition / 8); 
-            let column = piecePosition % 8;     
+            let row = Math.floor(piecePosition / 8);
+            let column = piecePosition % 8;
 
             let targetRow = Math.floor(position / 8);
             let targetColumn = position % 8;
@@ -338,18 +338,18 @@ function isSquareAttacked(position, attackerColor) {
             let rowDifference = Math.abs(row - targetRow);
             let columnDifference = Math.abs(column - targetColumn);
 
-            
-            if (rowDifference === columnDifference && isValidMove(piecePosition, position, piece) ) {
+
+            if (rowDifference === columnDifference && isValidMove(piecePosition, position, piece)) {
                 return true;
             }
 
         }
 
-        if (pieceType === "rook"){
+        if (pieceType === "rook") {
             let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
 
-            let row = Math.floor(piecePosition / 8); 
-            let column = piecePosition % 8;     
+            let row = Math.floor(piecePosition / 8);
+            let column = piecePosition % 8;
 
             let targetRow = Math.floor(position / 8);
             let targetColumn = position % 8;
@@ -357,18 +357,18 @@ function isSquareAttacked(position, attackerColor) {
             let rowDifference = Math.abs(row - targetRow);
             let columnDifference = Math.abs(column - targetColumn);
 
-            
-            if ((rowDifference === 0 || columnDifference === 0) && isValidMove(piecePosition, position, piece) ) {
+
+            if ((rowDifference === 0 || columnDifference === 0) && isValidMove(piecePosition, position, piece)) {
                 return true;
             }
 
         }
-        
-        if(pieceType === "queen"){
+
+        if (pieceType === "queen") {
             let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
 
-            let row = Math.floor(piecePosition / 8); 
-            let column = piecePosition % 8;     
+            let row = Math.floor(piecePosition / 8);
+            let column = piecePosition % 8;
 
             let targetRow = Math.floor(position / 8);
             let targetColumn = position % 8;
@@ -376,17 +376,17 @@ function isSquareAttacked(position, attackerColor) {
             let rowDifference = Math.abs(row - targetRow);
             let columnDifference = Math.abs(column - targetColumn);
 
-            
-            if ( ((rowDifference === 0 || columnDifference === 0)|| (rowDifference === columnDifference)) && isValidMove(piecePosition, position, piece) ) {
+
+            if (((rowDifference === 0 || columnDifference === 0) || (rowDifference === columnDifference)) && isValidMove(piecePosition, position, piece)) {
                 return true;
             }
         }
 
         if (pieceType === "king") {
-                let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
+            let piecePosition = Array.from(div.children).indexOf(piece.parentElement);
 
-            let row = Math.floor(piecePosition / 8); 
-            let column = piecePosition % 8;     
+            let row = Math.floor(piecePosition / 8);
+            let column = piecePosition % 8;
 
             let targetRow = Math.floor(position / 8);
             let targetColumn = position % 8;
@@ -394,13 +394,13 @@ function isSquareAttacked(position, attackerColor) {
             let rowDifference = Math.abs(row - targetRow);
             let columnDifference = Math.abs(column - targetColumn);
 
-            
+
             if (rowDifference <= 1 && columnDifference <= 1 && (rowDifference !== 0 || columnDifference !== 0)) {
                 return true;
             }
         }
 
-    
+
     }
     return false;
 }
@@ -411,7 +411,7 @@ function isLegalMove(start, end, piece) {
     let originalSquare = piece.parentElement;
 
     let startPosition = Array.from(div.children).indexOf(start);
-    let endPosition = Array.from(div.children).indexOf(end);    
+    let endPosition = Array.from(div.children).indexOf(end);
 
     let isCastling = (
         piece.dataset.type === "king" &&
@@ -427,12 +427,12 @@ function isLegalMove(start, end, piece) {
         let color = piece.dataset.color;
 
         if (endPosition > startPosition) {
-             rookStart = color === "white" ? 63 : 7;
-             rookEnd = endPosition - 1;
+            rookStart = color === "white" ? 63 : 7;
+            rookEnd = endPosition - 1;
         }
         else {
-           rookStart = color === "white" ? 56 : 0;
-           rookEnd = endPosition + 1;
+            rookStart = color === "white" ? 56 : 0;
+            rookEnd = endPosition + 1;
         }
 
         rook = div.children[rookStart].querySelector("img");
@@ -498,10 +498,10 @@ function highlightKingInCheck() {
 
     let colors = ["white", "black"];
 
-     // Remove previous check highlights
-        for(let square of div.children){
-            square.classList.remove("king-in-check");
-        }
+    // Remove previous check highlights
+    for (let square of div.children) {
+        square.classList.remove("king-in-check");
+    }
 
     colors.forEach(color => {
 
@@ -522,8 +522,8 @@ function hasAnyLegalMoves(color) {
     let pieces = div.querySelectorAll(`img[data-color="${color}"]`);
     let squares = div.querySelectorAll(".square");
 
-    for(let piece of pieces){
-        for(let square of squares){
+    for (let piece of pieces) {
+        for (let square of squares) {
             let start = Array.from(div.children).indexOf(piece.parentElement);
             let end = Array.from(div.children).indexOf(square);
 
@@ -543,76 +543,76 @@ function hasAnyLegalMoves(color) {
 
 }
 
-function canCastle(color , side){
+function canCastle(color, side) {
 
     let king = div.querySelector(`img[data-type="king"][data-color="${color}"]`);
 
-    if(!king || king.dataset.hasMoved === "true"){
+    if (!king || king.dataset.hasMoved === "true") {
         return false;
     }
 
     let rookPosition;
 
-        if (color === "white" && side === "king") {
-            rookPosition = 63;
-        }
-        else if (color === "white" && side === "queen") {
-            rookPosition = 56;
-        }
-        else if (color === "black" && side === "queen") {
-            rookPosition = 0;
-        }else if (color === "black" && side === "king") {
-            rookPosition = 7;
-        }
-        else{
+    if (color === "white" && side === "king") {
+        rookPosition = 63;
+    }
+    else if (color === "white" && side === "queen") {
+        rookPosition = 56;
+    }
+    else if (color === "black" && side === "queen") {
+        rookPosition = 0;
+    } else if (color === "black" && side === "king") {
+        rookPosition = 7;
+    }
+    else {
+        return false;
+    }
+
+    let rook = div.children[rookPosition].querySelector("img");
+
+    if (rook === null || rook.dataset.type !== "rook" || rook.dataset.color !== color || rook.dataset.hasMoved === "true") {
+        return false;
+    }
+
+    let emptySquares = [];
+
+    if (side === "king") {
+        emptySquares = color === "white" ? [61, 62] : [5, 6];
+    }
+    else if (side === "queen") {
+        emptySquares = color === "white" ? [57, 58, 59] : [1, 2, 3];
+    }
+
+    for (let position of emptySquares) {
+        let piece = div.children[position].querySelector("img");
+
+        if (piece !== null) {
             return false;
         }
 
-        let rook = div.children[rookPosition].querySelector("img");
+    }
 
-        if (rook === null || rook.dataset.type !== "rook" || rook.dataset.color !== color || rook.dataset.hasMoved === "true") {
+    if (isKingInCheck(color)) {
+        return false;
+    }
+
+    let kingPath = [];
+
+    if (side === "king") {
+        kingPath = color === "white" ? [61, 62] : [5, 6];
+    }
+    else if (side === "queen") {
+        kingPath = color === "white" ? [59, 58] : [3, 2];
+    }
+
+    let opponentColor = color === "white" ? "black" : "white";
+
+    for (let position of kingPath) {
+
+        if (isSquareAttacked(position, opponentColor)) {
             return false;
         }
-
-        let emptySquares = [];
-
-        if (side === "king") {
-            emptySquares = color === "white" ? [61, 62] : [5, 6];
-        }
-        else if (side === "queen") {
-            emptySquares = color === "white" ? [57, 58, 59] : [1, 2, 3];
-        }
-
-        for(let position of emptySquares){
-            let piece = div.children[position].querySelector("img");
-
-            if(piece !== null){
-                return false;
-            }
-
-        }
-
-        if (isKingInCheck(color)) {
-            return false;
-        }
-
-        let kingPath = [];
-
-        if (side === "king") {
-            kingPath = color === "white" ? [61, 62] : [5, 6];
-        }
-        else if (side === "queen") {
-            kingPath = color === "white" ? [59, 58] : [3, 2];
-        }
-
-        let opponentColor = color === "white" ? "black" : "white";
-
-        for (let position of kingPath) {
-        
-            if (isSquareAttacked(position, opponentColor)) {
-                return false;
-            }
-        }
+    }
     return true;
 }
 
@@ -673,7 +673,7 @@ function canEnPassant(start, end, piece) {
         adjacentPiece === null ||
         adjacentPiece.dataset.type !== "pawn" ||
         adjacentPiece.dataset.color === piece.dataset.color
-        ) {
+    ) {
         return false;
     }
 
@@ -684,7 +684,7 @@ function checkGameStatus(color) {
     let check = isKingInCheck(color)
     let legalMove = hasAnyLegalMoves(color)
 
-    if(check && !legalMove){
+    if (check && !legalMove) {
         console.log("Checkmate");
         gameOver = true;
 
@@ -692,13 +692,13 @@ function checkGameStatus(color) {
         turnDisplay.textContent = `Checkmate! ${winner} Wins!`;
 
     }
-    else if(check && legalMove){
+    else if (check && legalMove) {
         turnDisplay.textContent = `${color} is in Check!`;
     }
-    else if(!check && legalMove){
+    else if (!check && legalMove) {
         turnDisplay.textContent = `${color}'s Turn`;
     }
-    else if(!check && !legalMove){
+    else if (!check && !legalMove) {
         console.log("Stalemate");
         gameOver = true;
 
@@ -719,10 +719,10 @@ function isValidPawnMove(start, end, color) {
             return div.children[end].querySelector("img") === null;
         }
 
-        if(startColumn > 0 && end === start - 9 && targetImage !== null && targetImage.dataset.color !== color){
+        if (startColumn > 0 && end === start - 9 && targetImage !== null && targetImage.dataset.color !== color) {
             return true;
         }
-        if(startColumn < 7 && end === start - 7 && targetImage !== null && targetImage.dataset.color !== color){
+        if (startColumn < 7 && end === start - 7 && targetImage !== null && targetImage.dataset.color !== color) {
             return true;
         }
 
@@ -747,11 +747,11 @@ function isValidPawnMove(start, end, color) {
         if (end === start + 8) {
             return div.children[end].querySelector("img") === null;
         }
-        
-        if(startColumn > 0 && end === start + 7 && targetImage !== null && targetImage.dataset.color !== color){
+
+        if (startColumn > 0 && end === start + 7 && targetImage !== null && targetImage.dataset.color !== color) {
             return true;
         }
-        if(startColumn < 7 && end === start + 9 && targetImage !== null && targetImage.dataset.color !== color){
+        if (startColumn < 7 && end === start + 9 && targetImage !== null && targetImage.dataset.color !== color) {
             return true;
         }
 
@@ -772,7 +772,7 @@ function isValidPawnMove(start, end, color) {
     return false;
 }
 
-function isValidKnightMove(start , end){
+function isValidKnightMove(start, end) {
 
     let startRow = Math.floor(start / 8);
     let startCol = start % 8;
@@ -784,23 +784,23 @@ function isValidKnightMove(start , end){
     let colDifference = targetCol - startCol;
 
 
-        if ((rowDifference === 2 || rowDifference === -2) && (colDifference === 1 || colDifference === -1)) {
+    if ((rowDifference === 2 || rowDifference === -2) && (colDifference === 1 || colDifference === -1)) {
         return true;
-        }
+    }
 
-        else if ((rowDifference === 1 || rowDifference === -1) && (colDifference === 2 || colDifference === -2)) {
+    else if ((rowDifference === 1 || rowDifference === -1) && (colDifference === 2 || colDifference === -2)) {
         return true;
-        } 
-        
-        else{
-            return false;
-        }
+    }
+
+    else {
+        return false;
+    }
 }
 
-function isValidBishopMove(start , end){
+function isValidBishopMove(start, end) {
 
     if (start === end) {
-    return false;
+        return false;
     }
 
     let startRow = Math.floor(start / 8);
@@ -811,8 +811,8 @@ function isValidBishopMove(start , end){
 
     let rowDifference = targetRow - startRow;
     let colDifference = targetCol - startCol;
-    
-    if(Math.abs(rowDifference) !== Math.abs(colDifference)){   // abs checks the absolute values ignoring the signs
+
+    if (Math.abs(rowDifference) !== Math.abs(colDifference)) {   // abs checks the absolute values ignoring the signs
         return false;
     }
 
@@ -821,12 +821,12 @@ function isValidBishopMove(start , end){
 
     let currentRow = startRow + rowStep;
     let currentCol = startCol + colStep;
-    
-    
-    while(currentRow !== targetRow){
-        let position = currentRow * 8 + currentCol; 
 
-        if(div.children[position].querySelector("img")){
+
+    while (currentRow !== targetRow) {
+        let position = currentRow * 8 + currentCol;
+
+        if (div.children[position].querySelector("img")) {
             return false;
         }
 
@@ -837,10 +837,10 @@ function isValidBishopMove(start , end){
     return true;
 }
 
-function isValidRookMove(start , end){
+function isValidRookMove(start, end) {
 
     if (start === end) {
-    return false;
+        return false;
     }
 
     let startRow = Math.floor(start / 8);
@@ -852,13 +852,13 @@ function isValidRookMove(start , end){
     let rowDifference = targetRow - startRow;
     let colDifference = targetCol - startCol;
 
-    if(rowDifference !== 0 && colDifference !== 0){
+    if (rowDifference !== 0 && colDifference !== 0) {
         return false;
     }
 
     let rowStep = 0;
     let colStep = 0;
-  
+
     if (rowDifference === 0) {
         // Horizontal movement
         colStep = colDifference > 0 ? 1 : -1;
@@ -866,14 +866,14 @@ function isValidRookMove(start , end){
         // Vertical movement
         rowStep = rowDifference > 0 ? 1 : -1;
     }
-    
+
     let currentRow = startRow + rowStep;
     let currentCol = startCol + colStep;
 
     while (currentRow !== targetRow || currentCol !== targetCol) {
         let position = currentRow * 8 + currentCol;
 
-        if(div.children[position].querySelector("img")){
+        if (div.children[position].querySelector("img")) {
             return false;
         }
 
@@ -881,14 +881,14 @@ function isValidRookMove(start , end){
         currentRow += rowStep;
     }
     return true;
-    
+
 }
 
-function isValidQueenMove(start , end){
-    return isValidRookMove(start , end) || isValidBishopMove(start , end);
+function isValidQueenMove(start, end) {
+    return isValidRookMove(start, end) || isValidBishopMove(start, end);
 }
 
-function isValidKingMove(start , end){
+function isValidKingMove(start, end) {
     if (start === end) {
         return false;
     }
@@ -902,65 +902,65 @@ function isValidKingMove(start , end){
     let rowDifference = targetRow - startRow;
     let colDifference = targetCol - startCol;
 
-    if(Math.abs(rowDifference) > 1 || Math.abs(colDifference) > 1){
+    if (Math.abs(rowDifference) > 1 || Math.abs(colDifference) > 1) {
         return false;
     }
     return true;
 }
 
-function isValidMove(start , end , piece){
+function isValidMove(start, end, piece) {
 
-    if(piece.dataset.type === "pawn"){
+    if (piece.dataset.type === "pawn") {
         if (canEnPassant(start, end, piece)) {
             return true;
         }
 
-        return isValidPawnMove(start , end , piece.dataset.color);
+        return isValidPawnMove(start, end, piece.dataset.color);
     }
-    else if(piece.dataset.type === "knight"){
-        return isValidKnightMove(start , end);
+    else if (piece.dataset.type === "knight") {
+        return isValidKnightMove(start, end);
     }
-    else if(piece.dataset.type === "bishop"){
-        return isValidBishopMove(start , end);
+    else if (piece.dataset.type === "bishop") {
+        return isValidBishopMove(start, end);
     }
-    else if(piece.dataset.type === "rook"){
-        return isValidRookMove(start , end);
+    else if (piece.dataset.type === "rook") {
+        return isValidRookMove(start, end);
     }
-    else if(piece.dataset.type === "queen"){
-        return isValidQueenMove(start , end);
+    else if (piece.dataset.type === "queen") {
+        return isValidQueenMove(start, end);
     }
 
     else if (piece.dataset.type === "king") {
 
-    // Normal king movement
-    if (isValidKingMove(start, end)) {
-        return true;
-    }
+        // Normal king movement
+        if (isValidKingMove(start, end)) {
+            return true;
+        }
 
-    // Castling must happen on the same row
-    if (Math.floor(start / 8) !== Math.floor(end / 8)) {
-        return false;
-    }
+        // Castling must happen on the same row
+        if (Math.floor(start / 8) !== Math.floor(end / 8)) {
+            return false;
+        }
 
-    // King must start from the e-file
-    if (start % 8 !== 4) {
-        return false;
-    }
+        // King must start from the e-file
+        if (start % 8 !== 4) {
+            return false;
+        }
 
-    let side;
+        let side;
 
-    if (end % 8 === 6) {
-        side = "king";
-    }
-    else if (end % 8 === 2) {
-        side = "queen";
-    }
-    else {
-        return false;
-    }
+        if (end % 8 === 6) {
+            side = "king";
+        }
+        else if (end % 8 === 2) {
+            side = "queen";
+        }
+        else {
+            return false;
+        }
 
-    return canCastle(piece.dataset.color, side);
-}
+        return canCastle(piece.dataset.color, side);
+    }
 
 }
 
@@ -976,23 +976,23 @@ function clearHighlights() {
     }
 }
 
-function highlightValidMoves(){
+function highlightValidMoves() {
 
     let start = Array.from(div.children).indexOf(selectedSquare);
 
-    for(let square of div.children){
+    for (let square of div.children) {
         let end = Array.from(div.children).indexOf(square);
         let targetImage = square.querySelector("img");
-        let isValid = isValidMove(start ,end , selectedPiece);
+        let isValid = isValidMove(start, end, selectedPiece);
         let isLegal = isValid && isLegalMove(selectedSquare, square, selectedPiece);
 
-        if ( isLegal && targetImage === null ){
+        if (isLegal && targetImage === null) {
             square.classList.add("valid-move");
         }
         if (
             targetImage !== null && isLegal
-             && selectedPiece.dataset.color !== targetImage.dataset.color
-            ){
+            && selectedPiece.dataset.color !== targetImage.dataset.color
+        ) {
             square.classList.add("valid-move-red");
         }
     }
@@ -1003,234 +1003,245 @@ function highlightValidMoves(){
 let selectedPiece = null;
 let selectedSquare = null;
 
-function placePieces(){
-    for(let piece of pieces){
-    let pieceImage = document.createElement("img");
-    pieceImage.src = piece.image;
-    // pieceImage.style.height = "60px";
-    // pieceImage.style.width = "60px";
+function placePieces() {
+    for (let piece of pieces) {
+        let pieceImage = document.createElement("img");
+        pieceImage.src = piece.image;
+        // pieceImage.style.height = "60px";
+        // pieceImage.style.width = "60px";
 
-    pieceImage.dataset.color = piece.color;
-    pieceImage.dataset.type = piece.type;
-    pieceImage.dataset.hasMoved = "false";
+        pieceImage.dataset.color = piece.color;
+        pieceImage.dataset.type = piece.type;
+        pieceImage.dataset.hasMoved = "false";
 
-    pieceImage.addEventListener("click", (event) => {
+        pieceImage.addEventListener("click", (event) => {
 
-        if (gameOver) {
-            return;
-        }
+            if (gameOver) {
+                return;
+            }
 
-        if(promotionPending){
-            return;
-        }
+            if (promotionPending) {
+                return;
+            }
 
-    if (pieceImage.dataset.color !== currentTurn){
-        return;
+            if (pieceImage.dataset.color !== currentTurn) {
+                return;
+            }
+
+            // deselection code
+            event.stopPropagation();
+
+            if (pieceImage === selectedPiece) {
+                clearHighlights();
+                selectedPiece = null;
+                selectedSquare = null;
+
+                return;
+            }
+
+            // Let the square's click handler validate a capture
+            if (
+                selectedPiece !== null &&
+                pieceImage.dataset.color !== selectedPiece.dataset.color
+            ) {
+                return;
+            }
+
+            clearHighlights();
+
+            if (selectedSquare !== null) {
+                selectedSquare.style.backgroundColor =
+                    selectedSquare.dataset.originalColor;
+            }
+
+            let currentSquare = pieceImage.parentElement;
+
+            currentSquare.dataset.originalColor =
+                currentSquare.style.backgroundColor;
+
+            currentSquare.style.backgroundColor = "#f6f669";
+
+            selectedPiece = pieceImage;
+            selectedSquare = currentSquare;
+
+            highlightValidMoves();
+        });
+
+        div.children[piece.position].appendChild(pieceImage);
     }
-
-    // deselection code
-    event.stopPropagation();
-
-    if (pieceImage === selectedPiece) {
-        clearHighlights();
-        selectedPiece = null;
-        selectedSquare = null;
-
-        return;
-    }
-
-    // Let the square's click handler validate a capture
-    if (
-        selectedPiece !== null &&
-        pieceImage.dataset.color !== selectedPiece.dataset.color
-    ) {
-        return;
-    }
-
-    clearHighlights();
-
-    if (selectedSquare !== null) {
-        selectedSquare.style.backgroundColor =
-            selectedSquare.dataset.originalColor;
-    }
-
-    let currentSquare = pieceImage.parentElement;
-
-    currentSquare.dataset.originalColor =
-        currentSquare.style.backgroundColor;
-
-    currentSquare.style.backgroundColor = "#f6f669";
-
-    selectedPiece = pieceImage;
-    selectedSquare = currentSquare;
-
-    highlightValidMoves();
-});
-
-    div.children[piece.position].appendChild(pieceImage);
-}
 }
 placePieces();
 
-function addSquareListeners(){
+function addSquareListeners() {
     for (let square of div.children) {
-    square.addEventListener("click", () => {
+        square.addEventListener("click", () => {
 
-        if (gameOver) {
-            return;
-        }
+            if (gameOver) {
+                return;
+            }
 
-        if(promotionPending){
-            return;
-        }
+            if (promotionPending) {
+                return;
+            }
 
-        let targetImage = square.querySelector("img");
+            let targetImage = square.querySelector("img");
 
-        if (selectedPiece === null) {
-            return;
-        }
+            if (selectedPiece === null) {
+                return;
+            }
 
-        // Allow movement only to an empty square or an opponent's square
-        if (
-            targetImage !== null &&
-            targetImage.dataset.color === selectedPiece.dataset.color
-        ) {
-            return;
-        }
+            // Allow movement only to an empty square or an opponent's square
+            if (
+                targetImage !== null &&
+                targetImage.dataset.color === selectedPiece.dataset.color
+            ) {
+                return;
+            }
 
-        let start = Array.from(div.children).indexOf(selectedSquare);
-        let end = Array.from(div.children).indexOf(square);
+            let start = Array.from(div.children).indexOf(selectedSquare);
+            let end = Array.from(div.children).indexOf(square);
 
-        // check valid move
-        if(!isValidMove(start , end , selectedPiece)){
-            return;
-        }
-        if (!isLegalMove(selectedSquare, square, selectedPiece)) {
-             return;
-        }
+            // check valid move
+            if (!isValidMove(start, end, selectedPiece)) {
+                return;
+            }
+            if (!isLegalMove(selectedSquare, square, selectedPiece)) {
+                return;
+            }
 
-        clearHighlights();
+            clearHighlights();
 
-        // Capture an opponent's piece if present
-        if (targetImage !== null) {
-            let capturedPiece = {
-                type: targetImage.dataset.type,
-                color: targetImage.dataset.color,
-                src: targetImage.src
+            // Capture an opponent's piece if present
+            if (targetImage !== null) {
+                let capturedPiece = {
+                    type: targetImage.dataset.type,
+                    color: targetImage.dataset.color,
+                    src: targetImage.src
+                };
+
+                let capturedImage = document.createElement("img");
+
+                capturedImage.src = capturedPiece.src;
+                capturedImage.style.width = "35px";
+
+                if (capturedPiece.color === "white") {
+                    capturedWhite.appendChild(capturedImage);
+                } else {
+                    capturedBlack.appendChild(capturedImage);
+                }
+
+                targetImage.remove();
+            }
+
+            // Handle En Passant capture
+            if (
+                selectedPiece.dataset.type === "pawn" &&
+                canEnPassant(start, end, selectedPiece)
+            ) {
+                let capturedPawn = div.children[lastMove.end].querySelector("img");
+
+                let capturedImage = document.createElement("img");
+
+                capturedImage.src = capturedPawn.src;
+                capturedImage.style.width = "35px";
+
+                if (capturedPawn.dataset.color === "white") {
+                    capturedWhite.appendChild(capturedImage);
+                } else {
+                    capturedBlack.appendChild(capturedImage);
+                }
+
+                capturedPawn.remove();
+            }
+
+            let pieceType = selectedPiece.dataset.type;
+            let pieceColor = selectedPiece.dataset.color;
+
+            let notation = pieceNotation[pieceType];
+            let startSquare = getSquareName(start);
+            let endSquare = getSquareName(end);
+
+            let moveText = `${notation}${startSquare} -> ${endSquare}`;
+
+            moveHistory.push({
+                color: pieceColor,
+                text: moveText
+            });
+
+            let li = document.createElement("li");
+            li.textContent = `${pieceColor}: ${moveText}`;
+            moveList.appendChild(li);
+
+            moveList.scrollTop = moveList.scrollHeight;
+
+            square.appendChild(selectedPiece);
+            selectedPiece.dataset.hasMoved = "true";
+            let startRow = Math.floor(start / 8);
+            let endRow = Math.floor(end / 8);
+
+            lastMove = {
+                piece: selectedPiece.dataset.type,
+                color: selectedPiece.dataset.color,
+                start: start,
+                end: end,
+                isTwoSquareMove: Math.abs(endRow - startRow) === 2
             };
 
-            let capturedImage = document.createElement("img");
+            if (
+                selectedPiece.dataset.type === "king" &&
+                Math.abs(end - start) === 2
+            ) {
+                let rookStart;
+                let rookEnd;
 
-            capturedImage.src = capturedPiece.src;
-            capturedImage.style.width = "35px";
+                let color = selectedPiece.dataset.color;
 
-            if (capturedPiece.color === "white") {
-            capturedWhite.appendChild(capturedImage);
-            } else {
-            capturedBlack.appendChild(capturedImage);
+                if (end > start) {
+                    // Kingside
+                    rookStart = color === "white" ? 63 : 7;
+                    rookEnd = end - 1;
+                }
+                else {
+                    // Queenside
+                    rookStart = color === "white" ? 56 : 0;
+                    rookEnd = end + 1;
+                }
+
+                let rook = div.children[rookStart].querySelector("img");
+
+                div.children[rookEnd].appendChild(rook);
+                rook.dataset.hasMoved = "true";
             }
 
-            targetImage.remove();
-        }
+            // Check for pawn promotion
+            if (selectedPiece.dataset.type === "pawn" && (endRow === 0 || endRow === 7)) {
+                promotionPending = true;
+                pendingPromotionPawn = selectedPiece;
 
-        // Handle En Passant capture
-        if (
-            selectedPiece.dataset.type === "pawn" &&
-            canEnPassant(start, end, selectedPiece)
-        ) {
-            let capturedPawn = div.children[lastMove.end].querySelector("img");
-        
-            capturedPawn.remove();
-        }
+                document.getElementById("promotion-modal").style.display = "block";
 
-        let pieceType = selectedPiece.dataset.type;
-        let pieceColor = selectedPiece.dataset.color;
+                selectedPiece = null;
+                selectedSquare = null;
 
-        let notation = pieceNotation[pieceType];
-        let startSquare = getSquareName(start);
-        let endSquare = getSquareName(end);
-        
-        let moveText = `${notation}${startSquare} -> ${endSquare}`;
-
-        moveHistory.push({
-            color: pieceColor,
-            text: moveText
-        });
-
-        let li = document.createElement("li");
-        li.textContent = `${pieceColor}: ${moveText}`;
-        moveList.appendChild(li);
-
-        moveList.scrollTop = moveList.scrollHeight;
-
-        square.appendChild(selectedPiece);
-        selectedPiece.dataset.hasMoved = "true";
-        let startRow = Math.floor(start / 8);
-        let endRow = Math.floor(end / 8);
-
-        lastMove = {
-            piece: selectedPiece.dataset.type,
-            color: selectedPiece.dataset.color,
-            start: start,
-            end: end,
-            isTwoSquareMove: Math.abs(endRow - startRow) === 2
-        };
-
-        if (
-            selectedPiece.dataset.type === "king" &&
-            Math.abs(end - start) === 2
-        ) {
-            let rookStart;
-            let rookEnd;
-        
-            let color = selectedPiece.dataset.color;
-        
-            if (end > start) {
-                // Kingside
-                rookStart = color === "white" ? 63 : 7;
-                rookEnd = end - 1;
+                return;
             }
-            else {
-                // Queenside
-                rookStart = color === "white" ? 56 : 0;
-                rookEnd = end + 1;
-            }
-        
-            let rook = div.children[rookStart].querySelector("img");
-        
-            div.children[rookEnd].appendChild(rook);
-            rook.dataset.hasMoved = "true";
-        }
-
-        // Check for pawn promotion
-        if (selectedPiece.dataset.type === "pawn" && (endRow === 0 || endRow === 7)) {
-            promotionPending = true;
-            pendingPromotionPawn = selectedPiece;
-
-            document.getElementById("promotion-modal").style.display = "block";
 
             selectedPiece = null;
             selectedSquare = null;
 
-            return;
-        }
+            // Turn management
+            if (currentTurn === "white") {
+                currentTurn = "black";
+            } else {
+                currentTurn = "white";
+            }
 
-        selectedPiece = null;
-        selectedSquare = null;
+            turnDisplay.textContent = "Turn : " + currentTurn;
 
-        // Turn management
-        if(currentTurn === "white"){
-            currentTurn = "black";
-        } else{
-            currentTurn = "white";
-        }
-
-        turnDisplay.textContent = "Turn : " + currentTurn;
-
-        highlightKingInCheck();
-        checkGameStatus(currentTurn);
-    });
-}
+            highlightKingInCheck();
+            checkGameStatus(currentTurn);
+        });
+    }
 }
 addSquareListeners();
 
@@ -1295,13 +1306,7 @@ function resetGame() {
     capturedBlack.innerHTML = "";
 }
 
-const restartBtn = document.querySelector("#restart-btn");  
+const restartBtn = document.querySelector("#restart-btn");
 restartBtn.addEventListener("click", () => {
     resetGame();
 });
-
-
-
-
-
-
